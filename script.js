@@ -79,26 +79,29 @@
     });
   }
 
-  // Luxury Product Ad: swap the thumbnail for the real player when asked
-  var luxBox = document.getElementById("lux-box");
-  document.querySelectorAll("[data-play-lux]").forEach(function (btn) {
+  // Video cards: swap the thumbnail for the real player when asked, one video at a time
+  document.querySelectorAll("[data-video-src]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      if (!luxBox.querySelector("video")) {
-        var v = document.createElement("video");
-        v.src = "assets/luxury-product-ad.mp4";
-        v.poster = "assets/luxury-ad-poster.webp";
+      var card = btn.closest(".work");
+      var box = card.querySelector(".video-box");
+      document.querySelectorAll(".work video").forEach(function (other) {
+        if (!card.contains(other)) other.pause();
+      });
+      var v = box.querySelector("video");
+      if (!v) {
+        v = document.createElement("video");
+        v.src = btn.dataset.videoSrc;
+        v.poster = btn.dataset.videoPoster;
         v.controls = true;
         v.autoplay = true;
         v.playsInline = true;
-        v.setAttribute("aria-label", "Luxury Product Ad video");
-        luxBox.replaceChildren(v);
-        v.play().catch(function () {});
+        v.setAttribute("aria-label", btn.dataset.videoLabel + " video");
+        box.replaceChildren(v);
         v.focus();
       } else {
-        var existing = luxBox.querySelector("video");
-        existing.currentTime = 0;
-        existing.play().catch(function () {});
+        v.currentTime = 0;
       }
+      v.play().catch(function () {});
     });
   });
 

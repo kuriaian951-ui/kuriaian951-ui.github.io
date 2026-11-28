@@ -151,6 +151,15 @@ p { margin: 0 0 1em; }
 .play-icon::after { content: ""; position: absolute; left: 29px; top: 22px; border-left: 20px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
 .video-play:hover .play-icon { transform: scale(1.08); }
 
+/* Vertical video card */
+.video-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-box video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.video-label { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; padding: 6px 14px; border-radius: 999px; background: rgba(15,16,19,.72); backdrop-filter: blur(6px); font-size: .9rem; font-weight: 600; white-space: nowrap; }
+.video-poster + .play-icon { z-index: 1; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.work-grid .work-portrait .video-box { width: 300px; max-width: calc(100% - 48px); aspect-ratio: 9 / 16; min-height: 0; flex: none; align-self: flex-start; margin: 28px; border-radius: 12px; overflow: hidden; }
+.work-portrait .work-body { justify-content: center; padding: 36px 36px 36px 12px; }
+.work-portrait .work-body .btn { margin-top: 8px; }
+
 .cv-thumb { border: 0; background: var(--ink); padding: 26px; display: grid; place-items: center; cursor: pointer; aspect-ratio: 16 / 10; }
 .cv-mini { width: 128px; height: 100%; max-height: 200px; background: #fff; border-radius: 4px; padding: 12px 10px; display: grid; gap: 7px; align-content: start; box-shadow: 0 12px 30px rgba(0,0,0,.5); transition: transform .2s; }
 .cv-thumb:hover .cv-mini { transform: translateY(-4px) rotate(-1deg); }
@@ -253,6 +262,8 @@ p { margin: 0 0 1em; }
   .work-grid .work-wide { flex-direction: column; }
   .work-wide .work-media { width: 100%; min-height: 0; aspect-ratio: 16 / 10; }
   .work-wide img.media-cover { height: auto; aspect-ratio: 4 / 3; }
+  .work-grid .work-portrait .video-box { align-self: center; margin: 24px 24px 0; }
+  .work-portrait .work-body { padding: 24px 28px 30px; }
 }
 @media (min-width: 600px) and (max-width: 980px) {
   .viewfinder { width: min(100%, 380px); }

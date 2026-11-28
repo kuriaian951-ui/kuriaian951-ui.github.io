@@ -79,6 +79,29 @@
     });
   }
 
+  // Luxury Product Ad: swap the thumbnail for the real player when asked
+  var luxBox = document.getElementById("lux-box");
+  document.querySelectorAll("[data-play-lux]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!luxBox.querySelector("video")) {
+        var v = document.createElement("video");
+        v.src = "assets/luxury-product-ad.mp4";
+        v.poster = "assets/luxury-ad-poster.webp";
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        v.setAttribute("aria-label", "Luxury Product Ad video");
+        luxBox.replaceChildren(v);
+        v.play().catch(function () {});
+        v.focus();
+      } else {
+        var existing = luxBox.querySelector("video");
+        existing.currentTime = 0;
+        existing.play().catch(function () {});
+      }
+    });
+  });
+
   // CV viewer
   var dialog = document.getElementById("cv-dialog");
   var stage = document.getElementById("cv-stage");

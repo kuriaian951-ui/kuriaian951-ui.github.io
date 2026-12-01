@@ -145,7 +145,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Work you can open and check</h2>
-          <p>Everything here is real and viewable: a published media kit, three videos you can play, and CV layouts you can open full size.</p>
+          <p>Everything here is real and viewable: a published media kit, four videos you can play, and CV layouts you can open full size.</p>
         </div>
 
         <div class="filters" role="group" aria-label="Filter work">
@@ -244,29 +244,33 @@
             </div>
           </article>
 
-          <article class="work" data-cat="cv">
-            <button type="button" class="cv-thumb" data-cv="cv-one" aria-label="Open the one-page graduate CV sample full size">
-              <span class="cv-mini cv-mini-one" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            </button>
-            <div class="work-body">
-              <p class="work-tag">CV design</p>
-              <h3>One-page CV for graduates</h3>
-              <p>A single page with education first, skills grouped clearly, and space for attachment or internship experience.</p>
-              <p class="work-tools">Layout sample with fictional details</p>
-              <button type="button" class="text-link as-button" data-cv="cv-one">View full size</button>
+          <article class="work work-wide work-cv" data-cat="cv">
+            <div class="cv-showcase">
+              <div class="cv-fan">
+                <button type="button" class="cv-card cv-card-a" data-cv-src="assets/cv-sample-blue-full.webp" data-cv-title="Modern blue CV sample" data-cv-alt="A modern blue and white one-page CV for a legal assistant, with a photo, contact details, an about section, education and experience" aria-label="Open the modern blue CV sample full size">
+                  <img src="assets/cv-sample-blue.webp" width="640" height="905" loading="lazy" alt="Preview of the modern blue CV sample" />
+                  <span class="cv-zoom" aria-hidden="true">View full size</span>
+                </button>
+                <button type="button" class="cv-card cv-card-b" data-cv-src="assets/cv-sample-navy-gold-full.webp" data-cv-title="Navy and gold CV sample" data-cv-alt="A navy and gold two-column CV for a product design manager, with a round photo, contact, education, expertise, work experience and references" aria-label="Open the navy and gold CV sample full size">
+                  <img src="assets/cv-sample-navy-gold.webp" width="640" height="905" loading="lazy" alt="Preview of the navy and gold CV sample" />
+                  <span class="cv-zoom" aria-hidden="true">View full size</span>
+                </button>
+              </div>
             </div>
-          </article>
-
-          <article class="work" data-cat="cv">
-            <button type="button" class="cv-thumb" data-cv="cv-two" aria-label="Open the two-column experienced professional CV sample full size">
-              <span class="cv-mini cv-mini-two" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            </button>
             <div class="work-body">
               <p class="work-tag">CV design</p>
-              <h3>Two-column CV for experienced applicants</h3>
-              <p>A sidebar for contacts and skills, with the main column given to roles and measurable results.</p>
-              <p class="work-tools">Layout sample with fictional details</p>
-              <button type="button" class="text-link as-button" data-cv="cv-two">View full size</button>
+              <h3>A CV that makes the first impression for you</h3>
+              <p>Two of the layouts I design. Pick a style you like, send me your details, and I will build your CV around it so a hiring manager sees your strongest points first.</p>
+              <ul class="cv-points">
+                <li>A new CV from your details</li>
+                <li>A redesign of the CV you already have</li>
+                <li>Clean, applicant-tracking-friendly structure</li>
+              </ul>
+              <div class="cv-actions">
+                <a class="btn btn-primary" href="#contact" data-service="CV / Resume">Build my CV</a>
+                <span class="cv-hint">Tap a CV to see it full size</span>
+              </div>
+              <p class="work-tools">Layout samples with placeholder names and details</p>
             </div>
           </article>
         </div>
@@ -379,32 +383,15 @@
 
   <!-- CV sample viewer -->
   <dialog id="cv-dialog" class="cv-dialog" aria-label="CV sample">
-    <form method="dialog" class="cv-bar"><p>Layout sample with fictional details</p><button class="btn btn-ghost-light" aria-label="Close preview">Close</button></form>
+    <form method="dialog" class="cv-bar">
+      <p id="cv-caption">Sample layout with placeholder details</p>
+      <span class="cv-bar-actions">
+        <a class="btn btn-primary" href="#contact" data-service="CV / Resume">Build my CV</a>
+        <button class="btn btn-ghost-light" aria-label="Close preview">Close</button>
+      </span>
+    </form>
     <div id="cv-stage" class="cv-stage"></div>
   </dialog>
-
-  <template id="cv-one">
-    <article class="cv cv-1">
-      <header><h4>Amina Wanjiru</h4><p>Accounts assistant | Nairobi, Kenya</p><p class="cv-contact">amina@example.com | 0700 000 000</p></header>
-      <section><h5>Profile</h5><p>Diploma graduate with attachment experience in cash handling, sales records and customer service. Accurate, calm under pressure and quick to learn new systems.</p></section>
-      <section><h5>Education</h5><p><b>Diploma in Accounting</b>, Sample Technical College, 2022 to 2024</p><p><b>KCSE</b>, Sample Secondary School, 2018 to 2021</p></section>
-      <section><h5>Experience</h5><p><b>Cashier and accounts assistant (attachment)</b>, Sample Business Ltd</p><ul><li>Processed cash and mobile payments and issued receipts.</li><li>Balanced daily sales and prepared cash handovers.</li><li>Recorded transactions and kept sales records up to date.</li></ul></section>
-      <section><h5>Skills</h5><p>Microsoft Excel, Microsoft Word, data entry, bookkeeping basics, customer service</p></section>
-    </article>
-  </template>
-
-  <template id="cv-two">
-    <article class="cv cv-2">
-      <aside><h4>Brian Otieno</h4><p>Marketing officer</p><h5>Contact</h5><p>brian@example.com<br />0700 000 000<br />Nairobi, Kenya</p><h5>Skills</h5><ul><li>Campaign planning</li><li>Social media</li><li>Reporting</li><li>Client communication</li></ul><h5>Languages</h5><p>English, Kiswahili</p></aside>
-      <div class="cv-main">
-        <section><h5>Profile</h5><p>Marketing officer with five years of experience planning campaigns and reporting results to clients.</p></section>
-        <section><h5>Experience</h5>
-          <p><b>Marketing officer</b>, Sample Agency, 2022 to present</p><ul><li>Ran monthly campaigns for six clients.</li><li>Grew a client's social following by 40% in one year.</li></ul>
-          <p><b>Marketing assistant</b>, Sample Retail, 2019 to 2022</p><ul><li>Prepared weekly sales and engagement reports.</li><li>Coordinated in-store promotions.</li></ul></section>
-        <section><h5>Education</h5><p><b>Bachelor of Commerce</b>, Sample University, 2015 to 2019</p></section>
-      </div>
-    </article>
-  </template>
 
   <script src="script.js"></script>
 </body>

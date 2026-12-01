@@ -105,17 +105,27 @@
     });
   });
 
-  // CV viewer
+  // CV viewer: shows the chosen CV image at full size
   var dialog = document.getElementById("cv-dialog");
   var stage = document.getElementById("cv-stage");
-  document.querySelectorAll("[data-cv]").forEach(function (btn) {
+  var caption = document.getElementById("cv-caption");
+  document.querySelectorAll("[data-cv-src]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var tpl = document.getElementById(btn.dataset.cv);
-      stage.replaceChildren(tpl.content.cloneNode(true));
+      var img = document.createElement("img");
+      img.className = "cv-full";
+      img.src = btn.dataset.cvSrc;
+      img.alt = btn.dataset.cvAlt || "CV sample";
+      img.width = 1200;
+      img.height = 1697;
+      stage.replaceChildren(img);
+      dialog.setAttribute("aria-label", btn.dataset.cvTitle || "CV sample");
+      caption.textContent = (btn.dataset.cvTitle || "CV sample") + ", placeholder details";
+      dialog.scrollTop = 0;
       if (typeof dialog.showModal === "function") dialog.showModal();
     });
   });
   dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { dialog.close(); }); });
 
   // Service buttons preselect the contact form
   document.querySelectorAll("[data-service]").forEach(function (a) {

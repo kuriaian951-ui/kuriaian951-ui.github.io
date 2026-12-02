@@ -176,7 +176,7 @@
 
   // Reveal on scroll, staggered within a row
   if (hasIO && !reduceMotion) {
-    var groups = [[".section-head", false], [".service", true], [".work", true], [".ebook-art", false], [".ebook-copy", false], [".steps li", true], [".contact-intro", false], [".contact .form", false]];
+    var groups = [[".section-head", false], [".service", true], [".work", true], [".ebook-art", false], [".ebook-copy", false], [".steps li", true], [".contact-intro", false], [".contact .form", false], [".about-copy", false], [".about-facts", false], [".stat", true], [".collab-side", false], [".proof", false]];
     var reveal = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
